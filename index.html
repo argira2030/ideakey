@@ -3237,7 +3237,7 @@ function pinta(foco){
  const puede=!!(n.mun&&mo()),filtra=puede&&solo,ks0=txt?rs:n.k,ks=filtra?ks0.filter(c=>mio(c[0])):ks0,hay=ks.some(c=>mio(c[0])),orden=(hay&&!txt)?ks.filter(c=>mio(c[0])).concat(ks.filter(c=>!mio(c[0]))):ks;
  const sw=g('tj-sw'),so=g('tj-so');sw.hidden=!puede;if(puede){so.textContent=(solo?'\u2713 ':'')+'Mostrar solo '+mo()[1];so.className='chip'+(solo?' on':'');so.setAttribute('aria-pressed',solo?'true':'false')}
  const pagina=orden.length>MAX,ini=pagina?pag*PAG:0,fin=pagina?Math.min(ini+PAG,orden.length):orden.length;
- g('tj-s').textContent=(n.s||'')+(filtra?(n.s?' ':'')+(orden.length?'Solo se muestra '+mo()[1]+'.':'Para '+mo()[1]+' aún no hay ficha en este apartado. Pulsa «Mostrar solo '+mo()[1]+'» para ver las de otras ciudades, o «No encuentro lo mío».'):'')+(pagina?' Tarjetas '+(ini+1)+' a '+fin+' de '+orden.length+'.':'');
+ g('tj-s').textContent=(n.s||'')+(filtra?(n.s?' ':'')+(orden.length?'Solo se muestra '+mo()[1]+'.':'Para '+mo()[1]+' aún no hay ficha en este apartado. Pulsa «Mostrar solo '+mo()[1]+'» para ver las de otras ciudades, o «No encuentro lo mío».'):'');
  orden.slice(ini,fin).forEach(c=>{const id=c[0],hoja=!NEC[id];
   const lb=c[1]||TARJ.NEC_LBL[id]||(NEC[id]?NEC[id].t:(FI[id]?FI[id][0]:id));
   const b=hoja?h('a','chip'):h('button','chip');if(hoja)b.href=url(id);else b.type='button';
