@@ -3157,7 +3157,7 @@ const R=[
 ['vivienda',/\b(vivienda|pisos?|casa|donde vivir|hipoteca|alquil\w*|etxebide|desahuci\w*)\b/,['etxebide-apuntarme','etxebide-derecho','etxebide-solicitud']],
 ['dni',/\b(dni|pasaporte|carnet de identidad|carne de identidad|documento de identidad)\b/,['dni-cita','dni-electronico']],
 ['extranjeria',/\b(extranjer\w*|nie|tie|arraigo|nacionalidad|asilo|permiso de (residencia|trabajo)|sin papeles|regulariz\w*)\b/,['extranjeria-bizkaia','extranjeria-alava','extranjeria-gipuzkoa','extranjeria-estado']],
-['padron',/\b(empadron\w*|padron|certificado de residencia|me (he )?mudado|cambio de domicilio)\b/,['volante-bilbao','volante-getxo','volante-vitoria','volante-donostia','volante-barakaldo']],
+['padron',/\b(empadron\w*|padron|certificado de residencia|me (he )?mudado|cambio de domicilio)\b/,['volante-bilbao','volante-getxo','volante-vitoria','volante-donostia','volante-barakaldo','volante-basauri','volante-leioa','volante-sestao']],
 ['aviso',/\b(farolas?|bach\w*|socavon\w*|alcantarill\w*|sumidero|arqueta|aceras?|baldosas?|bordillo|asfalto|calzada|semaforos?|senal de trafico|banco roto|papeleras?|contenedor\w*|columpios?|barandilla|fuga de agua|arbol caido|ramas? caidas?|grafitis?|pintadas|ratas|suciedad|sucio|sucia|ruidos?|alumbrado|averia|basura|queja\w*|quejar\w*|sugerencia\w*|denunciar un problema)\b/,['avisar-problema-bilbao','avisos-barakaldo','avisos-getxo','avisos-basauri','avisos-leioa','avisos-sestao']],
 ['seguridad social',/\b(seguridad social|vida laboral)\b/,['segsocial-cita']]
 ];
@@ -3186,7 +3186,7 @@ function frase(txt){const s=limpia(txt).split(' ').map(w=>w.length>5&&!V.include
  if(!hit.length&&/\b(rot[oa]s?|estropead\w*|atascad\w*|hundid\w*|averiad\w*|fundid[oa]s?|caid[oa]s?)\b/.test(s)&&!/\b(pierna|brazo|cadera|hueso|mano|pie|movil|telefono)\b/.test(s)){const a=R.find(r=>r[0]==='aviso');hit.push([a[0],a[1],a[2],'Si el problema está en la calle, avisa a tu ayuntamiento.'])}
  if(!hit.length)return null;
  /* se alternan los temas para que ninguno quede tapado */
- const ids=[];for(let i=0;i<6;i++)hit.forEach(r=>{const id=r[2][i];if(id&&!ids.includes(id))ids.push(id)});
+ const ids=[];for(let i=0;i<8;i++)hit.forEach(r=>{const id=r[2][i];if(id&&!ids.includes(id))ids.push(id)});
  return {ids,temas:hit.map(r=>r[0]),aviso:hit.map(r=>r[3]).filter(Boolean).join(' ')}}
 g.fraseBusca=frase;g.fraseUrgencia=urgencia;
 /* Aviso de urgencia bajo la caja de búsqueda. En IDEAKEY es #tj-q; en Trámites, #q. */
