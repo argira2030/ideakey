@@ -3226,7 +3226,7 @@ function texto(id){let s=(lab[id]||'')+' '+(TARJ.NEC_LBL[id]||'')+' '+(NEC[id]?N
 function lev(a,b){if(Math.abs(a.length-b.length)>1)return 9;const d=[];for(let i=0;i<=a.length;i++)d[i]=[i];for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
 function casa(x,y){if(y.startsWith(x)||(y.length>3&&x.startsWith(y)))return true;if(x.length<5)return false;for(let n=x.length-1;n<=x.length+1;n++){if(y.length>=n&&lev(x,y.slice(0,n))<=1)return true}return false}
 function busca(txt){const fr=window.fraseBusca&&fraseBusca(txt);if(fr){const l=fr.ids.filter(id=>FI[id]);if(l.length)return {a:l.slice(0,8).map(id=>[id]),b:l.slice(8,14).map(id=>[id])}}
- const w=norm(txt).split(/[^a-z0-9ñ]+/).filter(x=>x.length>2&&!STOP.has(x));if(!w.length)return [];
+ const w=norm(txt).split(/[^a-z0-9ñ]+/).filter(x=>x.length>2&&!STOP.has(x));if(!w.length)return {a:[],b:[]};
  const res=[];Object.keys(pad).forEach(id=>{if(id==='nada'||(!NEC[id]&&!FI[id]))return;const tk=texto(id).split(/[^a-z0-9ñ]+/);const sc=w.filter(x=>tk.some(y=>casa(x,y))).length;if(sc>0)res.push([id,sc,mio(id)?0:1,NEC[id]?0:1])});
  const top=Math.max(0,...res.map(r=>r[1])),o=(a,b)=>a[2]-b[2]||a[3]-b[3];
  return {a:res.filter(r=>r[1]===top).sort(o).slice(0,8).map(r=>[r[0]]),b:res.filter(r=>r[1]<top).sort((x,y)=>y[1]-x[1]||o(x,y)).slice(0,6).map(r=>[r[0]])}}
