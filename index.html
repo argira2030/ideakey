@@ -3403,5 +3403,20 @@ new MutationObserver(bv).observe(pes,{childList:true});bv()})();
 (function(){var q=document.getElementById('tj-q');q.addEventListener('keydown',function(e){if(e.key!=='Enter'||!q.value.trim())return;e.preventDefault();
 setTimeout(function(){var c=document.getElementById('tj-g').firstElementChild;if(c)c.focus()},600)})})();
 </script>
+<style>.stb{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.stb:focus{position:static;width:auto;height:auto;clip:auto;white-space:normal}</style>
+<script>
+/* enviar-talkback: saltos entre pasos y foco dentro de «Enviar a…» */
+(function(){var $=function(i){return document.getElementById(i)},vis=function(e){return e&&e.getClientRects().length>0};
+function va(e){if(!e)return;if(!/^(BUTTON|A|INPUT|TEXTAREA)$/.test(e.tagName))e.tabIndex=-1;e.focus();e.scrollIntoView({block:'center'})}
+function boton(h,t,f){var b=document.createElement('button');b.type='button';b.className='stb';b.textContent=t;b.onclick=f;h.after(b)}
+var ids=['a1','a2','a3','a4','a5'];
+function fin(){va(vis($('env'))?$('env'):$('cop'))}
+ids.forEach(function(id,n){var h=$(id);if(!h)return;
+if(n<4)boton(h,'Saltar al paso siguiente',function(){var x=ids.slice(n+1).map($).filter(vis)[0];if(x)va(x);else fin()});
+if(n>0)boton(h,'Ir a enviar la petición',fin)});
+$('env').addEventListener('click',function(){setTimeout(function(){if(!$('envp').hidden)va($('engp'));else va($('env'))},250)});
+})();
+</script>
 </body>
 </html>
